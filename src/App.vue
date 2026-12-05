@@ -30,4 +30,13 @@ const { t } = useI18n()
 #main:focus {
   outline: none;
 }
+
+/* Elements that slide in from the side, and the side cards of the 3D project
+   ring, must not widen the page. The clip sits on <main> and not only on
+   <body>: a <body> rule is moved to the viewport, and mobile browsers then
+   still zoom out to fit the overflow. `clip` (not `hidden`) keeps sticky
+   elements working. */
+#main {
+  overflow-x: clip;
+}
 </style>
