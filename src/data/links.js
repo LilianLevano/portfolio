@@ -4,32 +4,47 @@ export const LINKS = {
   github: 'https://github.com/LilianLevano',
 }
 
-// Texts live in src/i18n; this file only holds language-independent data.
+// Projects shown in the 3D ring, in this order. Texts live in src/i18n; this
+// file only holds language-independent data.
+//
+// To add a project: add an entry below, then its title, type and description
+// under projects.items.<id> in src/i18n/nl.js, fr.js and en.js (npm test checks
+// that every language has them). An optional `note` there adds a short notice
+// to the card. The ring makes room for any number of cards.
+//   site     live website: the card's main button (optional)
+//   repo     GitHub repository: secondary link (optional, but give site or repo)
+//   stack    techniques, shown as tags
+//   accent   'red' | 'ink' | 'cream', colours the card's cover (optional)
+// A screenshot of the site's header goes in src/assets/projects/<id>.webp
+// (or .png/.jpg/.avif); without one the card shows a drawn page instead.
 export const PROJECTS = [
   {
-    id: 'comichub',
-    url: 'https://github.com/LilianLevano/comichub',
-    stack: ['PHP', 'Laravel', 'Blade', 'Tailwind CSS'],
+    id: 'pagestock',
+    site: 'https://pagestock.lilianlevano.com/',
+    repo: 'https://github.com/LilianLevano/pagestock',
+    stack: ['Java', 'Spring Boot', 'Spring Security', 'JWT', 'MySQL', 'Laravel', 'Blade', 'Tailwind CSS'],
     accent: 'red',
   },
   {
-    id: 'brussels',
-    url: 'https://github.com/LilianLevano/Project-Dynamic-Web',
-    stack: ['HTML', 'CSS', 'JavaScript', 'Fetch API', 'LocalStorage', 'Open data'],
-    accent: 'cream',
-  },
-  {
-    id: 'telify',
-    url: 'https://github.com/LilianLevano/StaticWebProjectWebShop',
-    live: 'https://telify.netlify.app/',
-    stack: ['HTML', 'CSS', 'Responsive design'],
+    id: 'comichub',
+    site: 'https://comichub.lilianlevano.com/',
+    repo: 'https://github.com/LilianLevano/comichub',
+    stack: ['PHP', 'Laravel', 'Blade', 'Tailwind CSS'],
     accent: 'ink',
   },
   {
-    id: 'pagestock',
-    url: 'https://github.com/LilianLevano/pagestock',
-    stack: ['Java', 'Spring Boot', 'Spring Security', 'JWT', 'MySQL', 'Laravel', 'Blade', 'Tailwind CSS'],
-    accent: 'red',
+    id: 'telify',
+    site: 'https://telify.lilianlevano.com/',
+    repo: 'https://github.com/LilianLevano/StaticWebProjectWebShop',
+    stack: ['HTML', 'CSS', 'Responsive design'],
+    accent: 'cream',
+  },
+  {
+    id: 'brussels',
+    site: 'https://brusselsexplorer.lilianlevano.com/',
+    repo:'https://github.com/LilianLevano/Project-Dynamic-Web',
+    stack: ['HTML', 'CSS', 'JavaScript', 'Fetch API', 'LocalStorage', 'Open data'],
+    accent: 'ink',
   },
 ]
 

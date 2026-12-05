@@ -83,11 +83,20 @@ export default {
   projects: {
     kicker: 'Projecten',
     title: 'Waar ik aan werkte',
-    intro: 'Een selectie van oefen- en schoolprojecten, met de code op GitHub.',
+    intro: 'Een selectie van mijn projecten: bezoek de websites live of bekijk de code op GitHub.',
     stackLabel: 'Technieken',
-    link: 'Bekijk op GitHub',
-    liveLink: 'Bekijk de live website',
+    link: 'Code op GitHub',
+    liveLink: 'Bezoek de website',
     newTab: '(opent in een nieuw tabblad)',
+    online: 'Online',
+    carousel: 'carrousel',
+    stage: 'Projecten in 3D, wissel met de pijltjestoetsen links en rechts',
+    position: '{n} van {total}',
+    pick: 'Kies een project',
+    prev: 'Vorig project',
+    next: 'Volgend project',
+    pause: 'Draaien pauzeren',
+    play: 'Draaien hervatten',
     items: {
       comichub: {
         title: 'ComicHub',
@@ -96,16 +105,18 @@ export default {
           'Een platform/forum om gelezen comics te publiceren, te reviewen en erover te discussiëren.',
       },
       brussels: {
-        title: 'Ontdekkingstocht door Brussel',
-        type: 'Schoolproject Dynamic Web · groepswerk',
+        title: 'Brussels Explorer',
+        type: 'Schoolproject Dynamic Web',
         description:
           'Een interactieve webapplicatie om culturele plaatsen in Brussel te ontdekken, op basis van open data van de Stad Brussel.',
+        note: 'Project gemaakt met z’n tweeën.',
       },
       telify: {
         title: 'Telify',
         type: 'Examenproject Static Web',
         description:
           'Een webshop gebouwd met enkel HTML en CSS, met een aparte pagina per product en een responsive ontwerp.',
+        note: 'Gemaakt na één maand HTML en CSS leren.',
       },
       pagestock: {
         title: 'PageStock',

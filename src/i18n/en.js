@@ -83,11 +83,20 @@ export default {
   projects: {
     kicker: 'Projects',
     title: "What I've worked on",
-    intro: 'A selection of exercise and school projects, with the code on GitHub.',
+    intro: 'A selection of my projects: visit the live sites or browse the code on GitHub.',
     stackLabel: 'Techniques',
-    link: 'View on GitHub',
-    liveLink: 'View live site',
+    link: 'Code on GitHub',
+    liveLink: 'Visit the site',
     newTab: '(opens in a new tab)',
+    online: 'Live',
+    carousel: 'carousel',
+    stage: 'Projects in 3D, switch project with the left and right arrow keys',
+    position: '{n} of {total}',
+    pick: 'Choose a project',
+    prev: 'Previous project',
+    next: 'Next project',
+    pause: 'Pause the rotation',
+    play: 'Resume the rotation',
     items: {
       comichub: {
         title: 'ComicHub',
@@ -95,16 +104,18 @@ export default {
         description: 'A platform/forum to publish, review and discuss the comics you have read.',
       },
       brussels: {
-        title: 'Ontdekkingstocht door Brussel',
-        type: 'Dynamic Web school project · group work',
+        title: 'Brussels Explorer',
+        type: 'Dynamic Web school project',
         description:
           'An interactive web application for discovering cultural places in Brussels, built on open data from the City of Brussels.',
+        note: 'Built as a team of two.',
       },
       telify: {
         title: 'Telify',
         type: 'Static Web exam project',
         description:
           'A web shop built with only HTML and CSS, with a separate page per product and a responsive design.',
+        note: 'Built after one month of learning HTML and CSS.',
       },
       pagestock: {
         title: 'PageStock',
