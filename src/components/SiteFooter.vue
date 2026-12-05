@@ -1,6 +1,5 @@
 <script setup>
 import { useI18n } from '../i18n/index.js'
-import ExerciseNotice from './ExerciseNotice.vue'
 
 const { t } = useI18n()
 </script>
@@ -8,7 +7,6 @@ const { t } = useI18n()
 <template>
   <footer class="footer">
     <div class="container footer__inner">
-      <ExerciseNotice variant="footer" />
       <p class="footer__meta">© Lilian Levano · {{ t('footer.built') }}</p>
       <a class="footer__top" href="#top">{{ t('footer.top') }} <span aria-hidden="true">↑</span></a>
     </div>

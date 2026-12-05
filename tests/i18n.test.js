@@ -71,12 +71,6 @@ describe('translations', () => {
       }
     }
   })
-
-  it('marks the profile as fictional in every language', () => {
-    expect(translate('nl', 'notice.short')).toMatch(/fictief/i)
-    expect(translate('fr', 'notice.short')).toMatch(/fictif/i)
-    expect(translate('en', 'notice.short')).toMatch(/fictional/i)
-  })
 })
 
 describe('translate', () => {

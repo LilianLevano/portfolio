@@ -1,7 +1,6 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from '../i18n/index.js'
-import ExerciseNotice from './ExerciseNotice.vue'
 import LanguageSwitcher from './LanguageSwitcher.vue'
 
 const { t } = useI18n()
@@ -46,12 +45,6 @@ onBeforeUnmount(() => {
 
 <template>
   <header class="site-header" :class="{ 'is-scrolled': scrolled, 'is-open': menuOpen }">
-    <div class="site-header__strip">
-      <div class="container">
-        <ExerciseNotice />
-      </div>
-    </div>
-
     <div class="container site-header__bar">
       <a class="brand" href="#top" :aria-label="t('nav.home')">
         <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
@@ -102,12 +95,6 @@ onBeforeUnmount(() => {
 
 .site-header.is-scrolled {
   border-bottom-color: var(--line);
-}
-
-.site-header__strip {
-  background: var(--ink-2);
-  border-bottom: 1px solid var(--line);
-  padding-block: 0.3rem;
 }
 
 .site-header__bar {

@@ -1,6 +1,6 @@
-# Lilian Levano – portfolio (oefening)
+# Lilian Levano – portfolio
 
-Statische portfoliosite voor een **fictief profiel**, gemaakt als oefening.
+Statische portfoliosite van Lilian Levano.
 Gebouwd met Vue 3, Vite en JavaScript. Geen backend, geen accounts, geen API-sleutels.
 
 ## Vereisten

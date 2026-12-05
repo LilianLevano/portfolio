@@ -1,11 +1,8 @@
 export default {
   meta: {
-    title: "Lilian Levano – De l'humain au code (portfolio d'exercice)",
+    title: "Lilian Levano – De l'humain au code",
     description:
-      "Portfolio d'exercice d'un profil fictif : Lilian Levano, étudiant en Graduaat Programmeren à l'Erasmushogeschool Brussel, issu des sciences humaines.",
-  },
-  notice: {
-    short: 'Profil fictif – réalisé comme exercice',
+      "Portfolio de Lilian Levano, étudiant en Graduaat Programmeren à l'Erasmushogeschool Brussel, issu des sciences humaines.",
   },
   skipLink: 'Aller au contenu',
   nav: {

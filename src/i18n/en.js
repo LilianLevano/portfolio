@@ -1,11 +1,8 @@
 export default {
   meta: {
-    title: 'Lilian Levano – From people to code (exercise portfolio)',
+    title: 'Lilian Levano – From people to code',
     description:
-      'Exercise portfolio of a fictional profile: Lilian Levano, Graduaat Programmeren student at Erasmushogeschool Brussel with a background in the humanities.',
-  },
-  notice: {
-    short: 'Fictional profile – made as an exercise',
+      'Portfolio of Lilian Levano, Graduaat Programmeren student at Erasmushogeschool Brussel with a background in the humanities.',
   },
   skipLink: 'Skip to content',
   nav: {

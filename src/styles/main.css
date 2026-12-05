@@ -17,7 +17,7 @@
 
   --gutter: clamp(1rem, 4vw, 3rem);
   --max: 72rem;
-  --header-h: 5.5rem;
+  --header-h: 3.75rem;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   color-scheme: dark;

@@ -1,11 +1,8 @@
 export default {
   meta: {
-    title: 'Lilian Levano – Van mens naar code (oefenportfolio)',
+    title: 'Lilian Levano – Van mens naar code',
     description:
-      'Oefenportfolio van een fictief profiel: Lilian Levano, student Graduaat Programmeren aan de Erasmushogeschool Brussel met een achtergrond in de Humane Wetenschappen.',
-  },
-  notice: {
-    short: 'Fictief profiel – gemaakt als oefening',
+      'Portfolio van Lilian Levano, student Graduaat Programmeren aan de Erasmushogeschool Brussel met een achtergrond in de Humane Wetenschappen.',
   },
   skipLink: 'Ga naar de inhoud',
   nav: {
