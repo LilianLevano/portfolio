@@ -2,7 +2,7 @@ export default {
   meta: {
     title: 'Lilian Levano – Van mens naar code',
     description:
-      'Portfolio van Lilian Levano, student Graduaat Programmeren aan de Erasmushogeschool Brussel met een achtergrond in de Humane Wetenschappen.',
+      'Portfolio van Lilian Levano, student Graduaat Programmeren aan de Erasmushogeschool Brussel met een achtergrond in de Humane Wetenschappen, op zoek naar een stage in software- en webontwikkeling.',
   },
   skipLink: 'Ga naar de inhoud',
   nav: {
@@ -25,8 +25,8 @@ export default {
     titleStart: 'Van mens',
     titleEnd: 'naar code',
     lead:
-      'Ik kom uit de Humane Wetenschappen en studeer nu Graduaat Programmeren aan de Erasmushogeschool Brussel. Mijn sterkste troef, naast mijn technische skills: communicatie.',
-    status: 'Op zoek naar een stage in software- en webontwikkeling',
+      'Ik kom uit de Humane Wetenschappen en zit nu in het 2e jaar Graduaat Programmeren aan de Erasmushogeschool Brussel. Mijn sterkste troef, naast mijn technische skills: communicatie.',
+    status: 'Op zoek naar een stage in software- en webontwikkeling, vanaf februari 2027',
     ctaProjects: 'Bekijk mijn projecten',
     ctaContact: 'Contact',
     codeLabel: 'Profiel van Lilian, geschreven als code',
@@ -34,7 +34,7 @@ export default {
       background: 'Humane Wetenschappen',
       strongest: 'communicatie',
       studies: 'Graduaat Programmeren, 2e jaar',
-      lookingFor: 'stage software/web',
+      lookingFor: 'stage software- en webontwikkeling',
     },
     quiz: {
       question: 'Profiel van Lilian zien?',
@@ -51,15 +51,17 @@ export default {
     kicker: 'Over mij',
     title: 'De brug tussen mensen en code',
     intro:
-      'Als tweedejaarsstudent Graduaat Programmeren aan de Erasmushogeschool Brussel ben ik op zoek naar een stage in software-/webontwikkeling. Ik ontwikkel frontend- en backendapplicaties met JavaScript, PHP/Laravel en Java, en gebruik daarbij databases zoals MySQL of SQLite.',
+      'Ik ontwikkel volledige webapplicaties, van frontend tot backend: REST-API’s in Java Spring Boot, beveiligd met JWT, applicaties in PHP/Laravel, interfaces in HTML, CSS en JavaScript, en databases in MySQL of SQLite. Mijn projecten zet ik ook zelf online, met Docker, op mijn eigen server.',
     highlight:
-      'Mijn achtergrond ligt in de Humane Wetenschappen. Daardoor is communicatie, naast mijn technische skills, mijn grootste troef.',
+      'Wat ik daarnaast meebreng, komt uit mijn achtergrond in de Humane Wetenschappen: communicatie. Ik leg de brug tussen wat mensen nodig hebben en de code.',
     factsLabel: 'Kerngegevens',
     facts: [
       { label: 'Opleiding', value: 'Graduaat Programmeren (2e jaar)' },
       { label: 'School', value: 'Erasmushogeschool Brussel' },
       { label: 'Achtergrond', value: 'Humane Wetenschappen' },
-      { label: 'Zoekt', value: 'Stage in software-/webontwikkeling' },
+      { label: 'Talen', value: 'Frans en Nederlands (moedertaal), Engels (zeer goed)' },
+      { label: 'Zoekt', value: 'Stage in software- en webontwikkeling' },
+      { label: 'Beschikbaar', value: 'Stage van 70 dagen vanaf 8 februari 2027' },
     ],
   },
   skills: {

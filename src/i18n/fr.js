@@ -2,7 +2,7 @@ export default {
   meta: {
     title: "Lilian Levano – De l'humain au code",
     description:
-      "Portfolio de Lilian Levano, étudiant en Graduaat Programmeren à l'Erasmushogeschool Brussel, issu des sciences humaines.",
+      "Portfolio de Lilian Levano, étudiant en Graduaat Programmeren à l'Erasmushogeschool Brussel, issu des sciences humaines, à la recherche d'un stage en développement logiciel et web.",
   },
   skipLink: 'Aller au contenu',
   nav: {
@@ -25,8 +25,8 @@ export default {
     titleStart: "De l'humain",
     titleEnd: 'au code',
     lead:
-      "Issu des sciences humaines, j'étudie aujourd'hui le Graduaat Programmeren à l'Erasmushogeschool Brussel. Mon principal atout, en plus de mes compétences techniques : la communication.",
-    status: 'À la recherche d’un stage en développement logiciel et web',
+      "Issu des sciences humaines, je suis aujourd'hui en 2e année de Graduaat Programmeren à l'Erasmushogeschool Brussel. Mon principal atout, en plus de mes compétences techniques : la communication.",
+    status: 'À la recherche d’un stage en développement logiciel et web, dès février 2027',
     ctaProjects: 'Voir mes projets',
     ctaContact: 'Contact',
     codeLabel: 'Profil de Lilian, écrit sous forme de code',
@@ -34,7 +34,7 @@ export default {
       background: 'Sciences humaines',
       strongest: 'communication',
       studies: 'Graduaat Programmeren, 2e année',
-      lookingFor: 'stage logiciel/web',
+      lookingFor: 'stage en développement logiciel et web',
     },
     quiz: {
       question: 'Voir le profil de Lilian ?',
@@ -51,15 +51,17 @@ export default {
     kicker: 'À propos',
     title: 'Le pont entre les gens et le code',
     intro:
-      "Étudiant en deuxième année de Graduaat Programmeren à l'Erasmushogeschool Brussel, je suis à la recherche d'un stage en développement logiciel/web. Je développe des applications frontend et backend avec JavaScript, PHP/Laravel et Java, en utilisant des bases de données telles que MySQL ou SQLite.",
+      "Je développe des applications web complètes, du frontend au backend : des API REST en Java Spring Boot sécurisées par JWT, des applications PHP/Laravel, des interfaces en HTML, CSS et JavaScript, et des bases de données MySQL ou SQLite. Je mets aussi mes projets en ligne moi-même, avec Docker, sur mon propre serveur.",
     highlight:
-      'Je viens des sciences humaines. La communication est donc, en plus de mes compétences techniques, mon plus grand atout.',
+      "Ce que j'apporte en plus vient de mon parcours en sciences humaines : la communication. Je fais le lien entre les besoins des gens et le code.",
     factsLabel: 'En bref',
     facts: [
       { label: 'Formation', value: 'Graduaat Programmeren (2e année)' },
       { label: 'École', value: 'Erasmushogeschool Brussel' },
       { label: 'Parcours', value: 'Sciences humaines' },
-      { label: 'Recherche', value: 'Stage en développement logiciel/web' },
+      { label: 'Langues', value: 'Français et néerlandais (langues maternelles), anglais (très bon niveau)' },
+      { label: 'Recherche', value: 'Stage en développement logiciel et web' },
+      { label: 'Disponibilité', value: 'Stage de 70 jours à partir du 8 février 2027' },
     ],
   },
   skills: {

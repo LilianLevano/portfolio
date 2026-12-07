@@ -2,7 +2,7 @@ export default {
   meta: {
     title: 'Lilian Levano – From people to code',
     description:
-      'Portfolio of Lilian Levano, Graduaat Programmeren student at Erasmushogeschool Brussel with a background in the humanities.',
+      'Portfolio of Lilian Levano, Graduaat Programmeren student at Erasmushogeschool Brussel with a background in the humanities, looking for a software and web development internship.',
   },
   skipLink: 'Skip to content',
   nav: {
@@ -25,8 +25,8 @@ export default {
     titleStart: 'From people',
     titleEnd: 'to code',
     lead:
-      'I come from the humanities and now study Graduaat Programmeren at Erasmushogeschool Brussel. My strongest asset, alongside my technical skills: communication.',
-    status: 'Looking for an internship in software and web development',
+      'I come from the humanities and am now in my second year of Graduaat Programmeren at Erasmushogeschool Brussel. My strongest asset, alongside my technical skills: communication.',
+    status: 'Looking for an internship in software and web development, from February 2027',
     ctaProjects: 'See my projects',
     ctaContact: 'Contact',
     codeLabel: "Lilian's profile, written as code",
@@ -34,7 +34,7 @@ export default {
       background: 'Humanities',
       strongest: 'communication',
       studies: 'Graduaat Programmeren, 2nd year',
-      lookingFor: 'software/web internship',
+      lookingFor: 'software and web development internship',
     },
     quiz: {
       question: "See Lilian's profile?",
@@ -51,15 +51,17 @@ export default {
     kicker: 'About',
     title: 'The bridge between people and code',
     intro:
-      'As a second-year Graduaat Programmeren student at Erasmushogeschool Brussel, I am looking for an internship in software/web development. I build frontend and backend applications with JavaScript, PHP/Laravel and Java, using databases such as MySQL or SQLite.',
+      'I build complete web applications, from front end to back end: REST APIs in Java Spring Boot secured with JWT, PHP/Laravel applications, interfaces in HTML, CSS and JavaScript, and MySQL or SQLite databases. I also put my projects online myself, with Docker, on my own server.',
     highlight:
-      'My background is in the humanities. That makes communication, alongside my technical skills, my greatest strength.',
+      'What I bring on top of that comes from my background in the humanities: communication. I bridge what people need and the code.',
     factsLabel: 'Key facts',
     facts: [
       { label: 'Studies', value: 'Graduaat Programmeren (2nd year)' },
       { label: 'School', value: 'Erasmushogeschool Brussel' },
       { label: 'Background', value: 'Humanities' },
-      { label: 'Looking for', value: 'Software/web development internship' },
+      { label: 'Languages', value: 'French and Dutch (native), English (very good)' },
+      { label: 'Looking for', value: 'Software and web development internship' },
+      { label: 'Available', value: '70-day internship from 8 February 2027' },
     ],
   },
   skills: {
