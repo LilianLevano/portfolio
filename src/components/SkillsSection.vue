@@ -4,18 +4,28 @@ import SkillIcon from './SkillIcon.vue'
 
 const { t } = useI18n()
 
-// Order matters for the bento layout (see grid rules below).
+// Order matters for the bento layout (see grid rules below). Texts, and the
+// optional chips under a skill, live in src/i18n under skills.items.<id>.
 const skills = [
   { id: 'communication', icons: ['communication'] },
   { id: 'javascript', icons: ['javascript'] },
   { id: 'phpLaravel', icons: ['php', 'laravel'] },
   { id: 'spring', icons: ['spring'] },
   { id: 'webdev', icons: ['webdev'] },
+  { id: 'git', icons: ['git'] },
+  { id: 'learning', icons: ['learning'] },
+  { id: 'docker', icons: ['docker'] },
   { id: 'mysql', icons: ['database'] },
   { id: 'sqlite', icons: ['database'] },
 ]
 
-const variants = ['up', 'scale', 'up', 'scale', 'up', 'left', 'right']
+const variants = ['up', 'scale', 'up', 'scale', 'up', 'scale', 'up', 'right', 'left', 'right']
+
+// t() returns the key itself when a skill has no chips.
+function chips(id) {
+  const list = t(`skills.items.${id}.chips`)
+  return Array.isArray(list) ? list : []
+}
 </script>
 
 <template>
@@ -42,6 +52,9 @@ const variants = ['up', 'scale', 'up', 'scale', 'up', 'left', 'right']
           <span class="skill__text">
             <h3 class="skill__name">{{ t(`skills.items.${skill.id}.name`) }}</h3>
             <span class="skill__tag">{{ t(`skills.items.${skill.id}.tag`) }}</span>
+            <span v-if="chips(skill.id).length" class="skill__chips">
+              <span v-for="chip in chips(skill.id)" :key="chip" class="skill__chip">{{ chip }}</span>
+            </span>
             <span v-if="skill.id === 'communication'" class="skill__note">
               {{ t('skills.items.communication.note') }}
             </span>
@@ -135,6 +148,29 @@ const variants = ['up', 'scale', 'up', 'scale', 'up', 'left', 'right']
 .skill:hover .skill__tag,
 .skill:focus-visible .skill__tag {
   color: var(--accent-text, var(--accent));
+}
+
+.skill__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+
+.skill__chip {
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.6;
+  color: var(--cream);
+  transition: border-color 0.3s;
+}
+
+.skill:hover .skill__chip,
+.skill:focus-visible .skill__chip {
+  border-color: var(--accent);
 }
 
 /* --- Communication: the featured tile, speech bubbles appear --- */
@@ -363,6 +399,106 @@ const variants = ['up', 'scale', 'up', 'scale', 'up', 'left', 'right']
   }
 }
 
+/* --- Currently learning: violet accents, the loading bar fills up --- */
+.skill--learning {
+  --accent: #b48cff;
+  --accent-text: #cdb2ff;
+  --glow: rgb(180 140 255 / 0.4);
+}
+
+.skill--learning .skill__icons {
+  color: var(--accent-text);
+}
+
+.skill--learning:hover :deep(.load-fill),
+.skill--learning:focus-visible :deep(.load-fill) {
+  transform: scaleX(1);
+}
+
+.skill--learning:hover :deep(.load-spark),
+.skill--learning:focus-visible :deep(.load-spark) {
+  animation: spark 0.8s ease-in-out infinite alternate;
+}
+
+.skill--learning:hover .skill__icons :deep(.icon),
+.skill--learning:focus-visible .skill__icons :deep(.icon) {
+  filter: drop-shadow(0 0 10px rgb(180 140 255 / 0.8));
+}
+
+@keyframes spark {
+  from {
+    opacity: 0.2;
+  }
+}
+
+/* --- Git & GitHub: orange accents, the branch draws itself and merges --- */
+.skill--git {
+  --accent: #f05032;
+  --accent-text: #ff8a70;
+  --glow: rgb(240 80 50 / 0.4);
+}
+
+.skill--git :deep(.git-branch) {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 0;
+}
+
+.skill--git:hover :deep(.git-branch),
+.skill--git:focus-visible :deep(.git-branch) {
+  animation: git-draw 1.2s var(--ease-out);
+}
+
+.skill--git:hover :deep(.git-merge),
+.skill--git:focus-visible :deep(.git-merge) {
+  animation: git-pop 1.2s var(--ease-out);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.skill--git:hover .skill__icons :deep(.icon),
+.skill--git:focus-visible .skill__icons :deep(.icon) {
+  filter: drop-shadow(0 0 10px rgb(240 80 50 / 0.75));
+}
+
+@keyframes git-draw {
+  from { stroke-dashoffset: 40; }
+}
+
+@keyframes git-pop {
+  0%, 70% { transform: scale(0.4); }
+  85% { transform: scale(1.5); }
+  100% { transform: scale(1); }
+}
+
+/* --- Docker & deployment: blue accents, the containers stack up one by one --- */
+.skill--docker {
+  --accent: #2496ed;
+  --accent-text: #7cc4ff;
+  --glow: rgb(36 150 237 / 0.4);
+}
+
+.skill--docker .skill__icons {
+  color: var(--accent-text);
+}
+
+.skill--docker:hover :deep(.box),
+.skill--docker:focus-visible :deep(.box) {
+  animation: box-drop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(var(--n) * 0.08s);
+}
+
+.skill--docker:hover .skill__icons :deep(.icon),
+.skill--docker:focus-visible .skill__icons :deep(.icon) {
+  filter: drop-shadow(0 0 10px rgb(36 150 237 / 0.8));
+}
+
+@keyframes box-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
 /* --- MySQL / SQLite: blue tones, database icon fills up --- */
 .skill--mysql {
   --accent: #4479a1;
@@ -389,12 +525,38 @@ const variants = ['up', 'scale', 'up', 'scale', 'up', 'left', 'right']
 }
 
 /* --- Layout --- */
+/* Phones: icon beside the text, so the long list stays short. */
+@media (max-width: 39.99rem) {
+  .skill:not(.skill--communication) {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1.25rem;
+    min-height: 0;
+    padding: 1.15rem 1.25rem;
+  }
+
+  .skill:not(.skill--communication) .skill__icons {
+    flex: none;
+  }
+
+  .skill:not(.skill--communication) .skill__icons :deep(.icon) {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .skill__name {
+    font-size: 1.3rem;
+  }
+}
+
 @media (min-width: 40rem) {
   .skills__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .skill--communication {
+  .skill--communication,
+  .skill--docker {
     grid-column: span 2;
   }
 }
@@ -409,6 +571,7 @@ const variants = ['up', 'scale', 'up', 'scale', 'up', 'left', 'right']
     grid-row: span 2;
   }
 
+  .skill--docker,
   .skill--mysql,
   .skill--sqlite {
     grid-column: span 2;

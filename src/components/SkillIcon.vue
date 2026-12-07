@@ -42,6 +42,29 @@ defineProps({
       <path class="spring-leaf" d="M14 33c0-12 8-19 21-20-1 12-8 20-19 20M16 32c4-6 9-10 15-13" />
     </template>
 
+    <template v-else-if="name === 'learning'">
+      <path class="load-spark" d="M24 6v6M13 9l3.5 4.5M35 9l-3.5 4.5" />
+      <rect class="load-frame" x="4" y="20" width="40" height="14" rx="7" />
+      <rect class="load-fill" x="7.5" y="23.5" width="33" height="7" rx="3.5" />
+    </template>
+
+    <template v-else-if="name === 'git'">
+      <path class="git-line" d="M14 9v30" />
+      <path class="git-line git-branch" d="M34 17c0 10-20 6-20 18" />
+      <circle class="git-node" cx="14" cy="9" r="4" />
+      <circle class="git-node" cx="34" cy="14" r="4" />
+      <circle class="git-node git-merge" cx="14" cy="39" r="4" />
+    </template>
+
+    <template v-else-if="name === 'docker'">
+      <rect class="box" style="--n: 0" x="5" y="30" width="11" height="11" rx="1.5" />
+      <rect class="box" style="--n: 1" x="18.5" y="30" width="11" height="11" rx="1.5" />
+      <rect class="box" style="--n: 2" x="32" y="30" width="11" height="11" rx="1.5" />
+      <rect class="box" style="--n: 3" x="11.75" y="17" width="11" height="11" rx="1.5" />
+      <rect class="box" style="--n: 4" x="25.25" y="17" width="11" height="11" rx="1.5" />
+      <rect class="box" style="--n: 5" x="18.5" y="4" width="11" height="11" rx="1.5" />
+    </template>
+
     <template v-else-if="name === 'database'">
       <defs>
         <clipPath :id="`db-clip-${uid}`">
@@ -130,6 +153,41 @@ ellipse {
   fill-opacity: 0.25;
   stroke: #6db33f;
   stroke-width: 2.2;
+}
+
+.load-frame,
+.load-spark {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+
+.load-fill {
+  fill: currentColor;
+  opacity: 0.55;
+  transform-box: fill-box;
+  transform-origin: left;
+  transform: scaleX(0.4);
+  transition: transform 1.1s var(--ease-out);
+}
+
+.git-line {
+  fill: none;
+  stroke: #f05032;
+  stroke-width: 2.6;
+}
+
+.git-node {
+  fill: var(--ink);
+  stroke: #f05032;
+  stroke-width: 2.6;
+}
+
+.box {
+  fill: currentColor;
+  fill-opacity: 0.18;
+  stroke: currentColor;
+  stroke-width: 2;
 }
 
 .db-shape {
