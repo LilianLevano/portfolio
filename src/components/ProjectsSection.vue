@@ -1,6 +1,6 @@
 <script setup>
 import { useI18n } from '../i18n/index.js'
-import ProjectsRing from './ProjectsRing.vue'
+import ProjectCards from './ProjectCards.vue'
 
 const { t } = useI18n()
 </script>
@@ -14,7 +14,7 @@ const { t } = useI18n()
         <p class="section-intro">{{ t('projects.intro') }}</p>
       </header>
 
-      <ProjectsRing v-reveal="'up'" />
+      <ProjectCards />
     </div>
   </section>
 </template>

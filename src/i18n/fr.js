@@ -96,27 +96,25 @@ export default {
     liveLink: 'Visiter le site',
     newTab: '(ouvre un nouvel onglet)',
     online: 'En ligne',
-    carousel: 'carrousel',
-    stage: 'Projets en 3D, changez de projet avec les flèches gauche et droite',
-    position: '{n} sur {total}',
-    pick: 'Choisir un projet',
-    prev: 'Projet précédent',
-    next: 'Projet suivant',
-    pause: 'Mettre la rotation en pause',
-    play: 'Reprendre la rotation',
+    roleLabel: 'Mon rôle',
+    challengeLabel: 'Le défi',
+    learnedLabel: "Ce que j'ai appris",
     items: {
       comichub: {
         title: 'ComicHub',
-        type: "Projet d'exercice (fictif)",
+        type: 'Projet scolaire Backend Web',
         description:
           'Une plateforme/un forum pour publier les comics lus, les critiquer et en discuter.',
+        role: 'Réalisé seul.',
+        challenge: "Les relations many-to-many : c'était la première fois que j'utilisais une base de données.",
+        learned: 'Le vrai développement web : les routes et la manipulation des données.',
       },
       brussels: {
         title: 'Brussels Explorer',
         type: 'Projet scolaire Dynamic Web',
         description:
           'Une application web interactive pour découvrir des lieux culturels à Bruxelles, à partir des données ouvertes de la Ville de Bruxelles.',
-        note: 'Projet réalisé à deux.',
+        role: "En binôme : j'ai réalisé le HTML et le CSS, ainsi que la récupération et l'affichage des données.",
       },
       telify: {
         title: 'Telify',
@@ -125,11 +123,21 @@ export default {
           'Une boutique en ligne réalisée uniquement en HTML et CSS, avec une page par produit et un design responsive.',
         note: "Réalisé après un mois d'apprentissage du HTML et du CSS.",
       },
+      aquafin: {
+        title: 'Aquafin Bestelapp',
+        type: 'Projet de groupe (5 étudiants)',
+        description: 'Une application web de gestion des commandes et du matériel.',
+        note: 'Pas en ligne : le code est sur GitHub.',
+        role: "En équipe de cinq étudiants qui ne se connaissaient pas : j'ai surtout travaillé sur le backend et la base de données.",
+      },
       pagestock: {
         title: 'PageStock',
         type: "Projet d'examen Application Architecture (librairie fictive)",
         description:
           "Une librairie avec une API REST Spring Boot et un frontend Laravel : rechercher, réserver et évaluer des livres, avec connexion par JWT et un panneau d'administration qui gère le catalogue et le stock.",
+        role: "Réalisé seul : l'API Spring Boot et le frontend Laravel.",
+        challenge: "Mettre en place l'authentification par JWT.",
+        learned: 'Structurer un backend par domaine.',
       },
     },
   },

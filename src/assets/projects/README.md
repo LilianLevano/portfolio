@@ -9,6 +9,6 @@ project uit `src/data/links.js` als bestandsnaam:
 - `brussels.webp`
 
 `.webp`, `.png`, `.jpg` of `.avif` werken. De kaart toont de bovenkant van het
-beeld in een strook van ongeveer 3 op 1 (336 × 112 px): een beeld van minstens
-1000 px breed blijft scherp. `npm test` controleert dat elke bestandsnaam bij
+beeld in een strook van 16 op 7 (tot ongeveer 560 × 245 px): een beeld van minstens
+1000 px breed blijft scherp. Een breder beeld wordt links en rechts bijgesneden. `npm test` controleert dat elke bestandsnaam bij
 een project hoort.

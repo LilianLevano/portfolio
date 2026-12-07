@@ -4,13 +4,13 @@ export const LINKS = {
   github: 'https://github.com/LilianLevano',
 }
 
-// Projects shown in the 3D ring, in this order. Texts live in src/i18n; this
+// Projects shown as 3D cards, in this order. Texts live in src/i18n; this
 // file only holds language-independent data.
 //
 // To add a project: add an entry below, then its title, type and description
 // under projects.items.<id> in src/i18n/nl.js, fr.js and en.js (npm test checks
-// that every language has them). An optional `note` there adds a short notice
-// to the card. The ring makes room for any number of cards.
+// that every language has them). Optional there: `note`, a short notice on the
+// card, and `role`, `challenge` and `learned`, shown as a small list.
 //   site     live website: the card's main button (optional)
 //   repo     GitHub repository: secondary link (optional, but give site or repo)
 //   stack    techniques, shown as tags
@@ -29,7 +29,7 @@ export const PROJECTS = [
     id: 'comichub',
     site: 'https://comichub.lilianlevano.com/',
     repo: 'https://github.com/LilianLevano/comichub',
-    stack: ['PHP', 'Laravel', 'Blade', 'Tailwind CSS'],
+    stack: ['PHP', 'Laravel', 'Blade', 'SQLite', 'Tailwind CSS'],
     accent: 'ink',
   },
   {
@@ -45,6 +45,13 @@ export const PROJECTS = [
     repo:'https://github.com/LilianLevano/Project-Dynamic-Web',
     stack: ['HTML', 'CSS', 'JavaScript', 'Fetch API', 'LocalStorage', 'Open data'],
     accent: 'ink',
+  },
+  {
+    // Not online: only the code on GitHub.
+    id: 'aquafin',
+    repo: 'https://github.com/LilianLevano/aquafin-bestelapp',
+    stack: ['PHP', 'Laravel', 'MySQL', 'Tailwind CSS'],
+    accent: 'red',
   },
 ]
 
