@@ -1,7 +1,19 @@
-// Approved public links only (see the brief): no e-mail address or phone number.
+// Approved public contact details only. No phone number on the page itself
+// (the CVs do carry one).
+export const EMAIL = 'lilian.levano6@gmail.com'
+
 export const LINKS = {
+  email: `mailto:${EMAIL}`,
   linkedin: 'https://www.linkedin.com/in/lilian-levano-3a1bb33b8',
   github: 'https://github.com/LilianLevano',
+}
+
+// The CV in each language of the site, in public/cv/. The site links the one
+// matching the language the visitor is reading.
+export const CV = {
+  nl: '/cv/CV_lilian_levano_nl.pdf',
+  fr: '/cv/CV_lilian_levano_fr.pdf',
+  en: '/cv/CV_lilian_levano_en.pdf',
 }
 
 // Projects shown as 3D cards, in this order. Texts live in src/i18n; this

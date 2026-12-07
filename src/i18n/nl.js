@@ -29,6 +29,8 @@ export default {
     status: 'Op zoek naar een stage in software- en webontwikkeling, vanaf februari 2027',
     ctaProjects: 'Bekijk mijn projecten',
     ctaContact: 'Contact',
+    ctaCv: 'Mijn cv',
+    cvNewTab: '(pdf, opent in een nieuw tabblad)',
     codeLabel: 'Profiel van Lilian, geschreven als code',
     code: {
       background: 'Humane Wetenschappen',
@@ -180,10 +182,14 @@ export default {
   contact: {
     kicker: 'Contact',
     title: 'Laten we praten',
-    text: 'Geen formulier, geen inbox: je vindt me op LinkedIn en GitHub.',
+    text: 'Voor een stage, een vraag of gewoon een gesprek: mail me of stuur een bericht op LinkedIn. Mijn code staat op GitHub, mijn cv vind je hier als pdf.',
+    email: 'E-mail',
     linkedin: 'LinkedIn',
     github: 'GitHub',
     newTab: '(opent in een nieuw tabblad)',
+    cv: 'Cv',
+    cvHandle: 'pdf · Nederlands',
+    cvNewTab: '(pdf, opent in een nieuw tabblad)',
   },
   footer: {
     built: 'Gebouwd met Vue 3 en Vite.',

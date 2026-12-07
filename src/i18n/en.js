@@ -29,6 +29,8 @@ export default {
     status: 'Looking for an internship in software and web development, from February 2027',
     ctaProjects: 'See my projects',
     ctaContact: 'Contact',
+    ctaCv: 'My CV',
+    cvNewTab: '(PDF, opens in a new tab)',
     codeLabel: "Lilian's profile, written as code",
     code: {
       background: 'Humanities',
@@ -179,10 +181,14 @@ export default {
   contact: {
     kicker: 'Contact',
     title: "Let's talk",
-    text: 'No form, no inbox: you can find me on LinkedIn and GitHub.',
+    text: 'For an internship, a question or just a chat: e-mail me or message me on LinkedIn. My code is on GitHub, and my CV is right here as a PDF.',
+    email: 'E-mail',
     linkedin: 'LinkedIn',
     github: 'GitHub',
     newTab: '(opens in a new tab)',
+    cv: 'CV',
+    cvHandle: 'PDF · English',
+    cvNewTab: '(PDF, opens in a new tab)',
   },
   footer: {
     built: 'Built with Vue 3 and Vite.',

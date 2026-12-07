@@ -29,6 +29,8 @@ export default {
     status: 'À la recherche d’un stage en développement logiciel et web, dès février 2027',
     ctaProjects: 'Voir mes projets',
     ctaContact: 'Contact',
+    ctaCv: 'Mon CV',
+    cvNewTab: '(PDF, ouvre un nouvel onglet)',
     codeLabel: 'Profil de Lilian, écrit sous forme de code',
     code: {
       background: 'Sciences humaines',
@@ -180,10 +182,14 @@ export default {
   contact: {
     kicker: 'Contact',
     title: 'Parlons-en',
-    text: 'Pas de formulaire, pas de boîte de réception : retrouvez-moi sur LinkedIn et GitHub.',
+    text: 'Pour un stage, une question ou simplement échanger : écrivez-moi par e-mail ou sur LinkedIn. Mon code est sur GitHub, et mon CV est ici en PDF.',
+    email: 'E-mail',
     linkedin: 'LinkedIn',
     github: 'GitHub',
     newTab: '(ouvre un nouvel onglet)',
+    cv: 'CV',
+    cvHandle: 'PDF · français',
+    cvNewTab: '(PDF, ouvre un nouvel onglet)',
   },
   footer: {
     built: 'Réalisé avec Vue 3 et Vite.',

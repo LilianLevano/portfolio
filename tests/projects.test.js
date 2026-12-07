@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { readdirSync } from 'node:fs'
 import { messages, LOCALES } from '../src/i18n/index.js'
-import { PROJECTS } from '../src/data/links.js'
+import { PROJECTS, CV, EMAIL, LINKS } from '../src/data/links.js'
+import { existsSync } from 'node:fs'
 
 describe('projects data', () => {
   it('gives every project a unique id', () => {
@@ -35,5 +36,18 @@ describe('projects data', () => {
         )
       }
     }
+  })
+})
+
+describe('contact data', () => {
+  it('has a CV file in public/ for every language of the site', () => {
+    for (const locale of LOCALES) {
+      expect(CV[locale], locale).toMatch(/^\/cv\/.+\.pdf$/)
+      expect(existsSync(new URL(`../public${CV[locale]}`, import.meta.url)), CV[locale]).toBe(true)
+    }
+  })
+
+  it('links the e-mail address', () => {
+    expect(LINKS.email).toBe(`mailto:${EMAIL}`)
   })
 })

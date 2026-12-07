@@ -1,8 +1,9 @@
 <script setup>
 import { ref, nextTick } from 'vue'
 import { useI18n } from '../i18n/index.js'
+import { CV } from '../data/links.js'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 // The profile card starts as a question: null = unanswered, true/false = the visitor's pick.
 // Either answer shows the profile; false just gets a cheeky override first.
@@ -56,6 +57,13 @@ async function reset() {
             {{ t('hero.ctaProjects') }} <span class="arrow" aria-hidden="true">→</span>
           </a>
           <a class="btn" href="#contact">{{ t('hero.ctaContact') }}</a>
+          <a class="btn btn--cv" :href="CV[locale]" target="_blank" rel="noopener noreferrer">
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+            </svg>
+            {{ t('hero.ctaCv') }}
+            <span class="visually-hidden">{{ t('hero.cvNewTab') }}</span>
+          </a>
         </div>
       </div>
 
@@ -243,6 +251,22 @@ async function reset() {
   gap: 0.75rem;
   margin-top: 2rem;
   animation: rise 0.9s 0.8s var(--ease-out) both;
+}
+
+.btn__icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.btn--cv:hover .btn__icon,
+.btn--cv:focus-visible .btn__icon {
+  transform: translateY(2px);
 }
 
 /* Code card */

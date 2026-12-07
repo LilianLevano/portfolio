@@ -1,13 +1,17 @@
 <script setup>
 import { useI18n } from '../i18n/index.js'
-import { LINKS } from '../data/links.js'
+import { computed } from 'vue'
+import { LINKS, EMAIL, CV } from '../data/links.js'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
-const channels = [
-  { id: 'linkedin', handle: 'in/lilian-levano' },
-  { id: 'github', handle: 'LilianLevano' },
-]
+// external: opens in a new tab. The CV follows the language of the site.
+const channels = computed(() => [
+  { id: 'email', href: LINKS.email, handle: EMAIL, external: false },
+  { id: 'linkedin', href: LINKS.linkedin, handle: 'in/lilian-levano', external: true },
+  { id: 'github', href: LINKS.github, handle: 'LilianLevano', external: true },
+  { id: 'cv', href: CV[locale.value], handle: t('contact.cvHandle'), external: true, pdf: true },
+])
 </script>
 
 <template>
@@ -20,9 +24,22 @@ const channels = [
       </header>
 
       <ul class="contact__links">
-        <li v-for="(channel, i) in channels" :key="channel.id" v-reveal="i ? 'right' : 'left'">
-          <a class="channel" :href="LINKS[channel.id]" target="_blank" rel="noopener noreferrer">
-            <svg v-if="channel.id === 'linkedin'" class="channel__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <li v-for="(channel, i) in channels" :key="channel.id" v-reveal="i % 2 ? 'right' : 'left'">
+          <a
+            class="channel"
+            :href="channel.href"
+            :target="channel.external ? '_blank' : null"
+            :rel="channel.external ? 'noopener noreferrer' : null"
+          >
+            <svg v-if="channel.id === 'email'" class="channel__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
+              <path d="m3.5 7 8.5 6.5L20.5 7" />
+            </svg>
+            <svg v-else-if="channel.id === 'cv'" class="channel__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M14 2.5H7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-12z" />
+              <path d="M14 2.5v5h5M9 13h6M9 17h6" />
+            </svg>
+            <svg v-else-if="channel.id === 'linkedin'" class="channel__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <rect x="2" y="2" width="20" height="20" rx="3" />
               <path d="M7 10v7M7 7v.01M11 17v-7M11 13.5c0-2 1.2-3.5 3-3.5s3 1.2 3 3.5V17" />
             </svg>
@@ -33,8 +50,10 @@ const channels = [
               <span class="channel__name">{{ t(`contact.${channel.id}`) }}</span>
               <span class="channel__handle">{{ channel.handle }}</span>
             </span>
-            <span class="visually-hidden">{{ t('contact.newTab') }}</span>
-            <span class="channel__arrow" aria-hidden="true">↗</span>
+            <span v-if="channel.external" class="visually-hidden">
+              {{ channel.pdf ? t('contact.cvNewTab') : t('contact.newTab') }}
+            </span>
+            <span class="channel__arrow" aria-hidden="true">{{ channel.external ? '↗' : '→' }}</span>
           </a>
         </li>
       </ul>
