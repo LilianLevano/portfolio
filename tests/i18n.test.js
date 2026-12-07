@@ -8,6 +8,8 @@ import {
   readStoredLocale,
   writeStoredLocale,
   resolveInitialLocale,
+  readUrlLocale,
+  urlWithLocale,
   applyDocumentLocale,
 } from '../src/i18n/index.js'
 import { GAMES } from '../src/data/links.js'
@@ -106,6 +108,30 @@ describe('locale persistence', () => {
     expect(readStoredLocale(throwingStorage)).toBeNull()
     expect(writeStoredLocale(throwingStorage, 'fr')).toBe(false)
     expect(resolveInitialLocale(throwingStorage)).toBe('nl')
+  })
+})
+
+describe('language in the link', () => {
+  it('reads ?lang= and ignores unknown or missing values', () => {
+    expect(readUrlLocale('?lang=fr')).toBe('fr')
+    expect(readUrlLocale('?utm_source=mail&lang=EN')).toBe('en')
+    expect(readUrlLocale('?lang=de')).toBeNull()
+    expect(readUrlLocale('')).toBeNull()
+    expect(readUrlLocale(undefined)).toBeNull()
+  })
+
+  it('lets a ?lang= link win over a stored language', () => {
+    expect(resolveInitialLocale(memoryStorage({ [STORAGE_KEY]: 'en' }), '?lang=fr')).toBe('fr')
+    expect(resolveInitialLocale(memoryStorage({ [STORAGE_KEY]: 'en' }), '?lang=xx')).toBe('en')
+    expect(resolveInitialLocale(throwingStorage, '?lang=en')).toBe('en')
+  })
+
+  it('puts the language in a link and keeps the rest of it', () => {
+    expect(urlWithLocale('https://lilianlevano.com/', 'fr')).toBe('https://lilianlevano.com/?lang=fr')
+    expect(urlWithLocale('https://lilianlevano.com/?lang=nl#projects', 'en')).toBe(
+      'https://lilianlevano.com/?lang=en#projects',
+    )
+    expect(urlWithLocale('https://lilianlevano.com/?ref=cv', 'nl')).toBe('https://lilianlevano.com/?ref=cv&lang=nl')
   })
 })
 

@@ -7,6 +7,8 @@ export const messages = { nl, fr, en }
 export const LOCALES = ['nl', 'fr', 'en']
 export const DEFAULT_LOCALE = 'nl'
 export const STORAGE_KEY = 'portfolio-locale'
+// A link such as https://lilianlevano.com/?lang=fr opens the site in that language.
+export const URL_PARAM = 'lang'
 
 export function isLocale(value) {
   return LOCALES.includes(value)
@@ -41,9 +43,26 @@ export function writeStoredLocale(storage, locale) {
   }
 }
 
-// Dutch is the default; only a previously chosen language overrides it.
-export function resolveInitialLocale(storage) {
-  return readStoredLocale(storage) ?? DEFAULT_LOCALE
+// "?lang=fr" → "fr"; a missing or unknown value → null.
+export function readUrlLocale(search) {
+  try {
+    const value = new URLSearchParams(search ?? '').get(URL_PARAM)?.toLowerCase()
+    return isLocale(value) ? value : null
+  } catch {
+    return null
+  }
+}
+
+// The same address with ?lang=<locale>, keeping the other parameters and the #hash.
+export function urlWithLocale(href, locale) {
+  const url = new URL(href)
+  url.searchParams.set(URL_PARAM, locale)
+  return url.href
+}
+
+// A ?lang= link wins, then a language chosen on an earlier visit, then Dutch.
+export function resolveInitialLocale(storage, search = '') {
+  return readUrlLocale(search) ?? readStoredLocale(storage) ?? DEFAULT_LOCALE
 }
 
 export function applyDocumentLocale(doc, locale) {
@@ -62,13 +81,27 @@ function getStorage() {
   }
 }
 
-const locale = ref(resolveInitialLocale(getStorage()))
+function currentSearch() {
+  return typeof window !== 'undefined' ? window.location.search : ''
+}
+
+// After a switch, the address bar shows the chosen language, so a copied link keeps it.
+function showLocaleInUrl(next) {
+  try {
+    window.history.replaceState(window.history.state, '', urlWithLocale(window.location.href, next))
+  } catch {
+    // No window or history (tests, very old browsers): the switch still works.
+  }
+}
+
+const locale = ref(resolveInitialLocale(getStorage(), currentSearch()))
 
 export function setLocale(next) {
   if (!isLocale(next)) return
   locale.value = next
   writeStoredLocale(getStorage(), next)
   applyDocumentLocale(typeof document !== 'undefined' ? document : null, next)
+  showLocaleInUrl(next)
 }
 
 export function initLocale() {
