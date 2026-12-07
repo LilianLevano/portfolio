@@ -129,8 +129,6 @@ onBeforeUnmount(() => {
           </div>
           <p class="slide__caption">
             <strong class="slide__title">{{ title(game) }}</strong>
-            <span class="visually-hidden">, </span>
-            <span class="slide__status">{{ t(`interests.games.items.${game.id}.status`) }}</span>
           </p>
         </div>
       </div>
@@ -339,10 +337,6 @@ onBeforeUnmount(() => {
   font-weight: 600;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-}
-
-.slide__status {
-  font-size: 0.75rem;
 }
 
 .carousel__controls {

@@ -63,13 +63,10 @@ describe('translations', () => {
     }
   })
 
-  it('has a title and status for every game in src/data', () => {
+  it('has a title for every game in src/data', () => {
     for (const locale of LOCALES) {
       for (const { id } of GAMES) {
-        expect(Object.keys(messages[locale].interests.games.items[id] ?? {}), `${locale}: ${id}`).toEqual([
-          'title',
-          'status',
-        ])
+        expect(Object.keys(messages[locale].interests.games.items[id] ?? {}), `${locale}: ${id}`).toEqual(['title'])
       }
     }
   })

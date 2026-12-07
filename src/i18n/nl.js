@@ -159,11 +159,11 @@ export default {
       prev: 'Vorig spel',
       next: 'Volgend spel',
       items: {
-        zomboid: { title: 'Project Zomboid', status: 'nog steeds aan het overleven' },
-        overwatch: { title: 'Overwatch', status: 'team zoeken…' },
-        lastOfUs: { title: 'The Last of Us', status: 'verhaal: geladen' },
-        arkham: { title: 'Batman Arkham-reeks', status: 'patrouille in Gotham' },
-        zelda: { title: 'The Legend of Zelda: Tears of the Kingdom', status: 'Hyrule aan het verkennen' },
+        zomboid: { title: 'Project Zomboid' },
+        overwatch: { title: 'Overwatch' },
+        lastOfUs: { title: 'The Last of Us' },
+        arkham: { title: 'Batman Arkham-reeks' },
+        zelda: { title: 'The Legend of Zelda: Tears of the Kingdom' },
       },
     },
     manga: {
