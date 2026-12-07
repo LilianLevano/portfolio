@@ -103,6 +103,15 @@ export default {
     roleLabel: 'Mon rôle',
     challengeLabel: 'Le défi',
     learnedLabel: "Ce que j'ai appris",
+    demo: {
+      title: "Compte de démo pour l'espace admin",
+      shared: 'Le même compte sur tous mes sites avec un espace admin.',
+      email: 'E-mail',
+      password: 'Mot de passe',
+      copyEmail: "Copier l'e-mail",
+      copyPassword: 'Copier le mot de passe',
+      copied: 'Copié',
+    },
     items: {
       comichub: {
         title: 'ComicHub',

@@ -103,6 +103,15 @@ export default {
     roleLabel: 'Mijn rol',
     challengeLabel: 'De uitdaging',
     learnedLabel: 'Wat ik leerde',
+    demo: {
+      title: 'Demo-account voor het adminpaneel',
+      shared: 'Hetzelfde account op al mijn sites met een adminpaneel.',
+      email: 'E-mail',
+      password: 'Wachtwoord',
+      copyEmail: 'E-mailadres kopiëren',
+      copyPassword: 'Wachtwoord kopiëren',
+      copied: 'Gekopieerd',
+    },
     items: {
       comichub: {
         title: 'ComicHub',

@@ -1,7 +1,7 @@
 <script setup>
-import { onMounted, onBeforeUnmount } from 'vue'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from '../i18n/index.js'
-import { PROJECTS } from '../data/links.js'
+import { PROJECTS, DEMO_ACCOUNT } from '../data/links.js'
 
 const { t } = useI18n()
 
@@ -37,6 +37,36 @@ function details(project) {
   return DETAILS.map((field) => ({ field, label: t(`projects.${field}Label`), text: optional(project, field) })).filter(
     (detail) => detail.text,
   )
+}
+
+// ---------- Demo account ----------
+// Shown on the cards of sites with an admin area (demo: true in src/data/links.js),
+// with a button to copy each value.
+const DEMO_FIELDS = [
+  { field: 'email', copyLabel: 'copyEmail' },
+  { field: 'password', copyLabel: 'copyPassword' },
+]
+const copied = ref('') // "<project id>:<field>" of the value copied last
+let copiedTimer = 0
+
+const isCopied = (project, field) => copied.value === `${project.id}:${field}`
+
+async function copyValue(project, field, event) {
+  const code = event.currentTarget.parentElement.querySelector('code')
+  try {
+    await navigator.clipboard.writeText(DEMO_ACCOUNT[field])
+  } catch {
+    // No clipboard access (older browser, page not on https): select the value
+    // instead, so Ctrl+C copies it.
+    const range = document.createRange()
+    range.selectNodeContents(code)
+    window.getSelection()?.removeAllRanges()
+    window.getSelection()?.addRange(range)
+    return
+  }
+  copied.value = `${project.id}:${field}`
+  clearTimeout(copiedTimer)
+  copiedTimer = setTimeout(() => (copied.value = ''), 2000)
 }
 
 // "https://pagestock.lilianlevano.com/" → "pagestock.lilianlevano.com"
@@ -128,6 +158,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   cancelAnimationFrame(frame)
+  clearTimeout(copiedTimer)
   motionQuery?.removeEventListener?.('change', onMotionChange)
 })
 </script>
@@ -208,6 +239,43 @@ onBeforeUnmount(() => {
               <ul class="card__stack" :aria-label="t('projects.stackLabel')">
                 <li v-for="tech in project.stack" :key="tech">{{ tech }}</li>
               </ul>
+
+              <div v-if="project.demo" class="card__demo">
+                <p class="card__demo-title">
+                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                    <circle cx="5" cy="11" r="2.75" />
+                    <path d="M7 9l6.5-6.5M11 4.5l1.8 1.8M9.3 6.2l1.3 1.3" />
+                  </svg>
+                  {{ t('projects.demo.title') }}
+                </p>
+                <dl class="card__demo-list">
+                  <div v-for="{ field, copyLabel } in DEMO_FIELDS" :key="field" class="card__demo-row">
+                    <dt>{{ t(`projects.demo.${field}`) }}</dt>
+                    <dd>
+                      <code>{{ DEMO_ACCOUNT[field] }}</code>
+                      <button
+                        type="button"
+                        class="card__copy"
+                        :class="{ 'is-copied': isCopied(project, field) }"
+                        @click="copyValue(project, field, $event)"
+                      >
+                        <svg v-if="isCopied(project, field)" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                          <path d="M3.5 8.5l3 3 6-7" />
+                        </svg>
+                        <svg v-else viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                          <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" />
+                          <path d="M10.5 3.5V3A1.5 1.5 0 0 0 9 1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5" />
+                        </svg>
+                        <span class="visually-hidden">{{ t(`projects.demo.${copyLabel}`) }}</span>
+                      </button>
+                      <span class="card__copied" aria-live="polite">{{
+                        isCopied(project, field) ? t('projects.demo.copied') : ''
+                      }}</span>
+                    </dd>
+                  </div>
+                </dl>
+                <p class="card__demo-shared">{{ t('projects.demo.shared') }}</p>
+              </div>
 
               <div class="card__actions">
                 <a
@@ -354,6 +422,7 @@ onBeforeUnmount(() => {
 .card__title,
 .card__details,
 .card__stack,
+.card__demo,
 .card__actions,
 .cover__live {
   transition: transform 0.7s var(--ease-out);
@@ -377,6 +446,10 @@ onBeforeUnmount(() => {
 
 .is-active .card__stack {
   transform: translateZ(22px);
+}
+
+.is-active .card__demo {
+  transform: translateZ(28px);
 }
 
 .is-active .card__actions {
@@ -715,6 +788,128 @@ onBeforeUnmount(() => {
   color: var(--cream);
 }
 
+/* Demo account: a dashed "access card" with the login and copy buttons. */
+/* Sits at the bottom with the buttons, so both cards of a row line up. */
+.card__demo {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding: 0.7rem 0.85rem 0.75rem;
+  border: 1px dashed rgb(255 90 95 / 0.5);
+  border-radius: 10px;
+  background: rgb(14 12 11 / 0.55);
+}
+
+.card__demo-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--red-bright);
+}
+
+.card__demo-title svg {
+  flex: none;
+  width: 0.95rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.card__demo-list {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+}
+
+.card__demo-row {
+  display: grid;
+  align-items: center;
+}
+
+.card__demo-row dt {
+  color: var(--cream-dim);
+  font-size: 0.75rem;
+}
+
+.card__demo-row dd {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.card__demo-row code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--cream);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  user-select: all;
+}
+
+@media (min-width: 30rem) {
+  .card__demo-row {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+
+.card__copy {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: var(--cream-dim);
+  cursor: pointer;
+  transition:
+    color 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out),
+    background-color 0.2s var(--ease-out);
+}
+
+.card__copy:hover,
+.card__copy:focus-visible {
+  border-color: var(--line);
+  background: var(--ink-3);
+  color: var(--cream);
+}
+
+.card__copy.is-copied {
+  color: var(--red-bright);
+}
+
+.card__copy svg {
+  width: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card__copied {
+  color: var(--red-bright);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.card__demo-shared {
+  color: var(--cream-dim);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
 .card__actions {
   display: flex;
   flex-wrap: wrap;
@@ -722,6 +917,11 @@ onBeforeUnmount(() => {
   gap: 0.35rem 1.1rem;
   margin-top: auto;
   padding-top: 0.75rem;
+}
+
+.card__demo + .card__actions {
+  margin-top: 0;
+  padding-top: 0.35rem;
 }
 
 .card__visit {
@@ -808,6 +1008,7 @@ onBeforeUnmount(() => {
   .is-active .card__details,
   .is-active .cover__live,
   .is-active .card__stack,
+  .is-active .card__demo,
   .is-active .card__actions,
   .is-active .cover__img {
     transform: none;

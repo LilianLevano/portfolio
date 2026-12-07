@@ -16,6 +16,10 @@ export const CV = {
   en: '/cv/CV_lilian_levano_en.pdf',
 }
 
+// Demo account I created for visitors on my sites that have an admin area.
+// It is public on purpose: the cards of projects with `demo: true` show it.
+export const DEMO_ACCOUNT = { email: 'testadmin@test.com', password: 'Password1234' }
+
 // Projects shown as 3D cards, in this order. Texts live in src/i18n; this
 // file only holds language-independent data.
 //
@@ -27,6 +31,7 @@ export const CV = {
 //   repo     GitHub repository: secondary link (optional, but give site or repo)
 //   stack    techniques, shown as tags
 //   accent   'red' | 'ink' | 'cream', colours the card's cover (optional)
+//   demo     true when the site has an admin area: the card shows DEMO_ACCOUNT
 // A screenshot of the site's header goes in src/assets/projects/<id>.webp
 // (or .png/.jpg/.avif); without one the card shows a drawn page instead.
 export const PROJECTS = [
@@ -36,6 +41,7 @@ export const PROJECTS = [
     repo: 'https://github.com/LilianLevano/pagestock',
     stack: ['Java', 'Spring Boot', 'Spring Security', 'JWT', 'MySQL', 'Laravel', 'Blade', 'Tailwind CSS'],
     accent: 'red',
+    demo: true,
   },
   {
     id: 'comichub',
@@ -43,6 +49,7 @@ export const PROJECTS = [
     repo: 'https://github.com/LilianLevano/comichub',
     stack: ['PHP', 'Laravel', 'Blade', 'SQLite', 'Tailwind CSS'],
     accent: 'ink',
+    demo: true,
   },
   {
     id: 'telify',

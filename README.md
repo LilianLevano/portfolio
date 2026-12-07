@@ -39,7 +39,7 @@ wissel toont de adresbalk de gekozen taal, zodat een gekopieerde link die taal h
 - `src/i18n/`: alle teksten in `nl.js`, `fr.js` en `en.js`; `index.js` kiest de taal
   (`?lang=`, dan `localStorage`, dan Nederlands) en zet `<html lang>`, titel en meta description
 - `src/data/links.js`: projectlinks, technieken, gamecovers, de goedgekeurde contactgegevens
-  (e-mail, LinkedIn, GitHub) en het cv per taal
+  (e-mail, LinkedIn, GitHub), het cv per taal en het demo-account voor de adminpanelen
 - `public/cv/`: het cv als pdf in het Nederlands, Frans en Engels; de site linkt het cv
   in de taal die de bezoeker leest
 - `src/assets/projects/`: screenshots van de projecten (zie de README in die map)
@@ -50,6 +50,8 @@ wissel toont de adresbalk de gekozen taal, zodat een gekopieerde link die taal h
 
 1. Voeg een object toe aan `PROJECTS` in `src/data/links.js`: `id`, `site` (live
    website, de hoofdknop) en/of `repo` (GitHub), `stack`, en optioneel `accent`.
+   Heeft de site een adminpaneel, zet dan `demo: true`: de kaart toont het
+   demo-account uit `DEMO_ACCOUNT` (hetzelfde voor al mijn sites), met kopieerknoppen.
    Een screenshot van de header gaat naar `src/assets/projects/<id>.webp`
    (zie de README in die map).
 2. Zet de teksten onder `projects.items.<id>` in `src/i18n/nl.js`, `fr.js` en `en.js`:

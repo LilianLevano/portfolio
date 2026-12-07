@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { readdirSync } from 'node:fs'
 import { messages, LOCALES } from '../src/i18n/index.js'
-import { PROJECTS, CV, EMAIL, LINKS } from '../src/data/links.js'
+import { PROJECTS, CV, EMAIL, LINKS, DEMO_ACCOUNT } from '../src/data/links.js'
 import { existsSync } from 'node:fs'
 
 describe('projects data', () => {
@@ -24,6 +24,14 @@ describe('projects data', () => {
       /\.(webp|png|jpe?g|avif)$/i.test(file),
     )
     for (const file of shots) expect(ids, file).toContain(file.replace(/\.[^.]+$/, ''))
+  })
+
+  it('shows the demo account only on projects with a live site', () => {
+    expect(DEMO_ACCOUNT.email).toMatch(/^[^@\s]+@[^@\s]+\.[a-z]+$/)
+    expect(DEMO_ACCOUNT.password.length).toBeGreaterThan(0)
+    for (const project of PROJECTS.filter((p) => p.demo)) {
+      expect(project.site, project.id).toMatch(/^https:\/\//)
+    }
   })
 
   it('has a title, type and description (plus only known optional texts) for every project in every language', () => {
