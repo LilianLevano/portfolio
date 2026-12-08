@@ -85,10 +85,20 @@ export default {
         chips: ['HTML', 'CSS', 'Tailwind CSS', 'Responsive design'],
       },
       git: { name: 'Git & GitHub', tag: 'Version control' },
-      learning: { name: 'Currently learning', tag: 'In progress', chips: ['React', '.NET (C#)', 'Express.js'] },
       docker: { name: 'Docker & deployment', tag: 'On my own server', chips: ['Docker Compose', 'Cloudflare'] },
       mysql: { name: 'MySQL', tag: 'Database' },
       sqlite: { name: 'SQLite', tag: 'Database' },
+    },
+    learning: {
+      status: 'In progress',
+      title: 'Learning',
+      intro: "The technologies I'm learning right now.",
+      items: {
+        react: { name: 'React', tag: 'Library · front end' },
+        dotnet: { name: '.NET (C#)', tag: 'C# · back end' },
+        express: { name: 'Express.js', tag: 'Node.js · back end' },
+        n8n: { name: 'n8n', tag: 'Workflow automation' },
+      },
     },
   },
   projects: {

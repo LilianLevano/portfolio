@@ -42,10 +42,34 @@ defineProps({
       <path class="spring-leaf" d="M14 33c0-12 8-19 21-20-1 12-8 20-19 20M16 32c4-6 9-10 15-13" />
     </template>
 
-    <template v-else-if="name === 'learning'">
-      <path class="load-spark" d="M24 6v6M13 9l3.5 4.5M35 9l-3.5 4.5" />
-      <rect class="load-frame" x="4" y="20" width="40" height="14" rx="7" />
-      <rect class="load-fill" x="7.5" y="23.5" width="33" height="7" rx="3.5" />
+    <template v-else-if="name === 'react'">
+      <g class="react-orbits">
+        <ellipse cx="24" cy="24" rx="20" ry="7.5" />
+        <ellipse cx="24" cy="24" rx="20" ry="7.5" transform="rotate(60 24 24)" />
+        <ellipse cx="24" cy="24" rx="20" ry="7.5" transform="rotate(120 24 24)" />
+      </g>
+      <circle class="react-core" cx="24" cy="24" r="3.6" />
+    </template>
+
+    <template v-else-if="name === 'dotnet'">
+      <rect x="3" y="11" width="42" height="26" rx="5" class="dotnet-bg" />
+      <text x="24" y="28.5" text-anchor="middle" class="dotnet-text">.NET</text>
+    </template>
+
+    <template v-else-if="name === 'express'">
+      <rect x="5" y="9" width="38" height="30" rx="5" class="ex-frame" />
+      <text x="11" y="29.5" class="ex-text">ex</text>
+      <rect x="32" y="19" width="3" height="12" class="ex-cursor" />
+    </template>
+
+    <template v-else-if="name === 'n8n'">
+      <path class="n8n-link" style="--n: 1" d="M11 24h8" />
+      <path class="n8n-link" style="--n: 2" d="M27 24c5 0 5-10 10-10" />
+      <path class="n8n-link" style="--n: 2" d="M27 24c5 0 5 10 10 10" />
+      <circle class="n8n-node" style="--n: 0" cx="7" cy="24" r="4" />
+      <circle class="n8n-node" style="--n: 1" cx="23" cy="24" r="4" />
+      <circle class="n8n-node" style="--n: 2" cx="41" cy="14" r="4" />
+      <circle class="n8n-node" style="--n: 3" cx="41" cy="34" r="4" />
     </template>
 
     <template v-else-if="name === 'git'">
@@ -155,20 +179,55 @@ ellipse {
   stroke-width: 2.2;
 }
 
-.load-frame,
-.load-spark {
+.react-orbits {
+  fill: none;
+  stroke: #61dafb;
+  stroke-width: 2;
+  transform-box: view-box;
+  transform-origin: 24px 24px;
+}
+
+.react-core {
+  fill: #61dafb;
+}
+
+.dotnet-bg {
+  fill: #512bd4;
+}
+
+.dotnet-text {
+  font: 700 12.5px var(--font-body);
+  letter-spacing: 0.02em;
+  fill: #fff;
+}
+
+.ex-frame {
   fill: none;
   stroke: currentColor;
   stroke-width: 2.2;
 }
 
-.load-fill {
+.ex-text {
+  font: 600 17px var(--font-mono);
   fill: currentColor;
-  opacity: 0.55;
-  transform-box: fill-box;
-  transform-origin: left;
-  transform: scaleX(0.4);
-  transition: transform 1.1s var(--ease-out);
+}
+
+.ex-cursor {
+  fill: currentColor;
+  opacity: 0;
+}
+
+.n8n-link {
+  fill: none;
+  stroke: #ea4b71;
+  stroke-width: 2.4;
+  stroke-dasharray: 20;
+}
+
+.n8n-node {
+  fill: var(--ink);
+  stroke: #ea4b71;
+  stroke-width: 2.4;
 }
 
 .git-line {

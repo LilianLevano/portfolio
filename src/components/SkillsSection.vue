@@ -13,13 +13,16 @@ const skills = [
   { id: 'spring', icons: ['spring'] },
   { id: 'webdev', icons: ['webdev'] },
   { id: 'git', icons: ['git'] },
-  { id: 'learning', icons: ['learning'] },
   { id: 'docker', icons: ['docker'] },
   { id: 'mysql', icons: ['database'] },
   { id: 'sqlite', icons: ['database'] },
 ]
 
-const variants = ['up', 'scale', 'up', 'scale', 'up', 'scale', 'up', 'right', 'left', 'right']
+const variants = ['up', 'scale', 'up', 'scale', 'up', 'left', 'right', 'left', 'right']
+
+// What I am learning right now, one card each. Texts live in src/i18n under
+// skills.learning.items.<id>; each id is also the name of its icon.
+const learning = ['react', 'dotnet', 'express', 'n8n']
 
 // t() returns the key itself when a skill has no chips.
 function chips(id) {
@@ -67,6 +70,37 @@ function chips(id) {
           </span>
         </li>
       </ul>
+
+      <div class="learning">
+        <header class="learning__head" v-reveal="'up'">
+          <p class="learning__status">
+            <span class="learning__dot" aria-hidden="true"></span>
+            {{ t('skills.learning.status') }}
+          </p>
+          <h3 id="learning-title" class="learning__title">{{ t('skills.learning.title') }}</h3>
+          <p class="learning__intro">{{ t('skills.learning.intro') }}</p>
+        </header>
+
+        <ul class="learning__grid" aria-labelledby="learning-title">
+          <li
+            v-for="(id, i) in learning"
+            :key="id"
+            v-reveal="'up'"
+            :style="{ '--reveal-delay': `${i * 90}ms` }"
+          >
+            <div class="learn" :class="`learn--${id}`" tabindex="0">
+              <span class="learn__icon">
+                <SkillIcon :name="id" :uid="`learn-${id}`" />
+              </span>
+              <div class="learn__text">
+                <h4 class="learn__name">{{ t(`skills.learning.items.${id}.name`) }}</h4>
+                <span class="learn__tag">{{ t(`skills.learning.items.${id}.tag`) }}</span>
+              </div>
+              <span class="learn__bar" aria-hidden="true"></span>
+            </div>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
 </template>
@@ -399,38 +433,6 @@ function chips(id) {
   }
 }
 
-/* --- Currently learning: violet accents, the loading bar fills up --- */
-.skill--learning {
-  --accent: #b48cff;
-  --accent-text: #cdb2ff;
-  --glow: rgb(180 140 255 / 0.4);
-}
-
-.skill--learning .skill__icons {
-  color: var(--accent-text);
-}
-
-.skill--learning:hover :deep(.load-fill),
-.skill--learning:focus-visible :deep(.load-fill) {
-  transform: scaleX(1);
-}
-
-.skill--learning:hover :deep(.load-spark),
-.skill--learning:focus-visible :deep(.load-spark) {
-  animation: spark 0.8s ease-in-out infinite alternate;
-}
-
-.skill--learning:hover .skill__icons :deep(.icon),
-.skill--learning:focus-visible .skill__icons :deep(.icon) {
-  filter: drop-shadow(0 0 10px rgb(180 140 255 / 0.8));
-}
-
-@keyframes spark {
-  from {
-    opacity: 0.2;
-  }
-}
-
 /* --- Git & GitHub: orange accents, the branch draws itself and merges --- */
 .skill--git {
   --accent: #f05032;
@@ -524,6 +526,260 @@ function chips(id) {
   transform: scaleY(1);
 }
 
+/* ===== Learning: its own block under the grid, one card per technology ===== */
+.learning {
+  margin-top: clamp(3.5rem, 8vw, 5.5rem);
+  padding-top: clamp(2.5rem, 6vw, 3.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.learning__head {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  max-width: 36rem;
+  margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+/* Violet "in progress" badge with a pulsing dot. */
+.learning__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid rgb(180 140 255 / 0.45);
+  border-radius: 999px;
+  background: rgb(180 140 255 / 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #cdb2ff;
+}
+
+.learning__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #b48cff;
+  animation: learning-pulse 1.8s ease-out infinite;
+}
+
+@keyframes learning-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(180 140 255 / 0.7);
+  }
+  80%,
+  100% {
+    box-shadow: 0 0 0 0.45rem rgb(180 140 255 / 0);
+  }
+}
+
+.learning__title {
+  font-size: clamp(1.75rem, 4vw, 2.4rem);
+}
+
+.learning__intro {
+  color: var(--cream-dim);
+}
+
+.learning__grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.learning__grid > li {
+  display: flex;
+}
+
+/* A dashed edge says "under construction"; it turns solid on hover and focus. */
+.learn {
+  --accent: var(--cream);
+  --accent-text: var(--accent);
+  --glow: transparent;
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.4rem;
+  border: 1px dashed var(--line);
+  border-radius: 16px;
+  background: var(--ink);
+  overflow: hidden;
+  outline: none;
+  transition:
+    border-color 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out);
+}
+
+.learn:hover,
+.learn:focus-visible {
+  border-style: solid;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), 0 0 24px var(--glow);
+  transform: translateY(-4px);
+}
+
+.learn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.learn__icon {
+  display: flex;
+  color: var(--accent-text);
+}
+
+.learn__icon :deep(.icon) {
+  transition: transform 0.45s var(--ease-out), filter 0.45s var(--ease-out);
+}
+
+.learn:hover .learn__icon :deep(.icon),
+.learn:focus-visible .learn__icon :deep(.icon) {
+  filter: drop-shadow(0 0 10px var(--glow));
+}
+
+.learn__text {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.learn__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.learn__tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+  transition: color 0.3s;
+}
+
+.learn:hover .learn__tag,
+.learn:focus-visible .learn__tag {
+  color: var(--accent-text);
+}
+
+/* An indeterminate loading bar runs along the bottom edge: still learning,
+   with no level or percentage claimed. */
+.learn__bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent-text), transparent);
+  opacity: 0;
+  transform: translateX(-100%);
+  transition: opacity 0.3s;
+}
+
+.learn:hover .learn__bar,
+.learn:focus-visible .learn__bar {
+  opacity: 1;
+  animation: learn-load 1.4s ease-in-out infinite;
+}
+
+@keyframes learn-load {
+  to {
+    transform: translateX(225%);
+  }
+}
+
+/* React: cyan, the orbits spin around the core */
+.learn--react {
+  --accent: #61dafb;
+  --glow: rgb(97 218 251 / 0.4);
+}
+
+.learn--react:hover :deep(.react-orbits),
+.learn--react:focus-visible :deep(.react-orbits) {
+  animation: orbit 4s linear infinite;
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* .NET (C#): purple, the badge pops */
+.learn--dotnet {
+  --accent: #7c5cff;
+  --accent-text: #a891ff;
+  --glow: rgb(124 92 255 / 0.45);
+}
+
+.learn--dotnet:hover .learn__icon :deep(.icon),
+.learn--dotnet:focus-visible .learn__icon :deep(.icon) {
+  transform: scale(1.15) rotate(-5deg);
+}
+
+/* Express.js: plain cream like its wordmark, a cursor blinks after "ex" */
+.learn--express {
+  --glow: rgb(243 235 223 / 0.25);
+}
+
+.learn--express:hover :deep(.ex-cursor),
+.learn--express:focus-visible :deep(.ex-cursor) {
+  animation: cursor-blink 0.9s steps(1) infinite;
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 1;
+  }
+}
+
+/* n8n: pink, a signal runs through the workflow from node to node */
+.learn--n8n {
+  --accent: #ea4b71;
+  --accent-text: #ff7d9b;
+  --glow: rgb(234 75 113 / 0.4);
+}
+
+.learn--n8n:hover :deep(.n8n-node),
+.learn--n8n:focus-visible :deep(.n8n-node) {
+  animation: node-flow 1.5s ease-in-out infinite;
+  animation-delay: calc(var(--n) * 0.25s);
+}
+
+.learn--n8n:hover :deep(.n8n-link),
+.learn--n8n:focus-visible :deep(.n8n-link) {
+  animation: link-draw 1.5s ease-in-out infinite;
+  animation-delay: calc(var(--n) * 0.25s);
+}
+
+@keyframes node-flow {
+  0%,
+  60%,
+  100% {
+    fill: var(--ink);
+  }
+  25% {
+    fill: #ea4b71;
+  }
+}
+
+@keyframes link-draw {
+  0% {
+    stroke-dashoffset: 20;
+  }
+  40%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
 /* --- Layout --- */
 /* Phones: icon beside the text, so the long list stays short. */
 @media (max-width: 39.99rem) {
@@ -548,21 +804,34 @@ function chips(id) {
   .skill__name {
     font-size: 1.3rem;
   }
+
+  .learn {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.15rem 1.25rem;
+  }
+
+  .learn__icon :deep(.icon) {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
 }
 
 @media (min-width: 40rem) {
-  .skills__grid {
+  .skills__grid,
+  .learning__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .skill--communication,
-  .skill--docker {
+  .skill--communication {
     grid-column: span 2;
   }
 }
 
 @media (min-width: 60rem) {
-  .skills__grid {
+  .skills__grid,
+  .learning__grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
@@ -571,6 +840,7 @@ function chips(id) {
     grid-row: span 2;
   }
 
+  .skill--git,
   .skill--docker,
   .skill--mysql,
   .skill--sqlite {
@@ -585,8 +855,14 @@ function chips(id) {
 
 @media (prefers-reduced-motion: reduce) {
   .skill:hover,
-  .skill:focus-visible {
+  .skill:focus-visible,
+  .learn:hover,
+  .learn:focus-visible {
     transform: none;
+    animation: none;
+  }
+
+  .learning__dot {
     animation: none;
   }
 }
